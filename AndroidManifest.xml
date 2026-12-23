@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ahmed.invoicegenerator"
+    android:versionCode="3"
+    android:versionName="2.1">
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34" />
+
+    <!-- No permissions at all.
+         No internet. No storage permission (PDFs go to Downloads through
+         MediaStore, or to app storage on old Android). No contacts,
+         no location, no accessibility, no overlay. Everything is offline
+         and stays on this phone. -->
+
+    <application
+        android:allowBackup="true"
+        android:debuggable="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Serves generated PDFs to the share sheet (WhatsApp, email...).
+             Not exported; access is granted per-share by the system. -->
+        <provider
+            android:name=".PdfFileProvider"
+            android:authorities="com.ahmed.invoicegenerator.pdfs"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

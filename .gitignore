@@ -1,0 +1,19 @@
+# Build output
+build/
+*.apk
+*.idsig
+*.class
+
+# Signing keys, never commit these
+*.keystore
+*.jks
+keystore.properties
+local.properties
+
+# Local toolchains
+tools/
+
+# OS and editor files
+.DS_Store
+.idea/
+*.iml
